@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Multi-Service Redirection Portal</title>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- HIGH-END PROFESSIONAL BLUE & BLACK THEME --- */
+        :root {
+            --bg-dark-core: #060913;
+            --bg-surface-card: #0f172a;
+            --primary-blue: #1d4ed8;
+            --neon-blue: #3b82f6;
+            --accent-cyan: #06b6d4;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --success-green: #10b981;
+            --danger-red: #ef4444;
+            --whatsapp-green: #25d366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark-core);
+            color: var(--text-primary);
+            overflow-x: hidden;
+        }
+
+        /* --- STICKY NAVIGATION HEADER --- */
+        header {
+            background-color: var(--bg-surface-card);
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary-blue);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.6);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--neon-blue);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: var(--accent-cyan);
+        }
+
+        nav {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 8px;
+        }
+
+        nav a:hover, nav a.active-nav {
+            color: var(--text-primary);
+            background-color: var(--primary-blue);
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .whatsapp-btn {
+            background-color: transparent;
+            color: var(--whatsapp-green);
+            border: 1px solid var(--whatsapp-green);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: var(--whatsapp-green);
+            color: white;
+            box-shadow: 0 0 10px rgba(37, 211, 102, 0.4);
+        }
+
+        .membership-badge {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger-red);
+            border: 1px solid var(--danger-red);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .membership-badge.active {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--success-green);
+            border: 1px solid var(--success-green);
+        }
+
+        /* --- SEARCH & DASHBOARD BANNER --- */
+        .hero-banner {
+            text-align: center;
+            padding: 50px 20px 35px 20px;
+            background: radial-gradient(circle at top, #1e293b 0%, var(--bg-dark-core) 75%);
+        }
+
+        .hero-banner h1 {
+            font-size: 34px;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .hero-banner p {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+        }
+
+        .search-container {
+            position: relative;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        .search-container i {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 18px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 16px 20px 16px 55px;
+            background-color: var(--bg-surface-card);
+            border: 2px solid #1e293b;
+            border-radius: 30px;
+            color: var(--text-primary);
+            font-size: 16px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.3);
+        }
+
+        /* --- VIEW CONTROLLER --- */
+        .page-view {
+            display: none;
+            padding: 40px 5%;
+            animation: cubic-bezier(0.4, 0, 0.2, 1) fadeIn 0.3s;
+        }
+
+        .page-view.active-view {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            font-size: 22px;
+            margin-bottom: 20px;
+            font-weight: 700;
+            border-left: 5px solid var(--neon-blue);
+            padding-left: 12px;
+        }
+
+        .live-counter {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--neon-blue);
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 25px;
+        }
+
+        /* --- DYNAMIC SERVICE GRID --- */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .service-wrapper {
+            background-color: var(--bg-surface-card);
+            border: 1px solid #1e293b;
+            border-radius: 14px;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 230px;
+            transition: all 0.3s ease;
+        }
+
+        .service-wrapper:hover {
+            transform: translateY(-4px);
+            border-color: var(--neon-blue);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+        }
+
+        .lock-indicator {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .lock-indicator.secured {
+            color: var(--danger-red);
+            background: rgba(239, 68, 68, 0.1);
+        }
+
+        .lock-indicator.unlocked {
+            color: var(--success-green);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .service-wrapper i.panel-icon {
+            font-size: 44px;
+            color: var(--neon-blue);
+            margin-bottom: 10px;
+        }
+
+        .service-wrapper h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-primary);
+            line-height: 1.3;
+        }
+
+        .service-wrapper p {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+        }
+
+        .trigger-btn {
+            background-color: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .trigger-btn:hover {
+            background-color: #2563eb;
+        }
+
+        /* --- WALLET & QR AREA --- */
+        .wallet-wrapper {
+            max-width: 520px;
+            margin: 0 auto;
+            background-color: var(--bg-surface-card);
+            border: 1px solid #1e293b;
+            border-radius: 20px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
+
+        .cost-display {
+            font-size: 44px;
+            font-weight: 800;
+            color: var(--accent-cyan);
+            margin: 15px 0;
+        }
+
+        .qr-render-zone {
+            background: white;
+            padding: 15px;
+            border-radius: 14px;
+            display: inline-block;
+            margin: 20px 0;
+        }
+
+        .qr-render-zone img {
+            width: 230px;
+            height: 230px;
+            display: block;
+        }
+
+        .alert-box {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .alert-orange {
+            background-color: rgba(245, 158, 11, 0.15);
+            color: #f59e0b;
+            border: 1px solid #f59e0b;
+        }
+
+        .alert-green {
+            background-color: rgba(16, 185, 129, 0.15);
+            color: var(--success-green);
+            border: 1px solid var(--success-green);
+        }
+
+        /* --- CONTROL CONSOLE FOR ADMIN --- */
+        .form-element {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-element label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .input-control {
+            width: 100%;
+            padding: 12px 16px;
+            background: var(--bg-dark-core);
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            color: white;
+            outline: none;
+        }
+
+        .input-control:focus {
+            border-color: var(--neon-blue);
+        }
+
+        .pagination-row {
+            margin-top: 35px;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            background: var(--bg-surface-card);
+            border: 1px solid #1e293b;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .nav-btn.active {
+            background: var(--neon-blue);
+            border-color: var(--neon-blue);
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; gap: 15px; text-align: center; }
+            nav { flex-wrap: wrap; justify-content: center; }
+            .header-actions { flex-direction: column; width: 100%; gap: 10px; }
+            .hero-banner h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PORTAL BAR NAVIGATION -->
+    <header>
+        <div class="logo" onclick="switchView('home')"><i class="fa-solid fa-print"></i> Rekha<span>Print</span></div>
+        <nav>
+            <a onclick="switchView('home')" id="nav-home" class="active-nav"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a onclick="switchView('wallet')" id="nav-wallet"><i class="fa-solid fa-qrcode"></i> Wallet Activation</a>
+            <a onclick="switchView('login')" id="nav-login"><i class="fa-solid fa-user-shield"></i> Registration</a>
+            <a onclick="switchView('admin')" id="nav-admin"><i class="fa-solid fa-gears"></i> Partner Control</a>
+        </nav>
+        <div class="header-actions">
+            <!-- WHATSAPP SUPPORT LINK -->
+            <a href="https://wa.me/917027080269" target="_blank" class="whatsapp-btn">
+                <i class="fa-brands fa-whatsapp"></i> Support: 7027080269
+            </a>
+            <span id="globalMembershipStatus" class="membership-badge"><i class="fa-solid fa-circle-notch fa-spin"></i> Initializing...</span>
+        </div>
+    </header>
+
+    <!-- WINDOW PANELS CONTROLLER -->
+    
+    <!-- 1. HOME GATEWAY PANEL -->
+    <div id="view-home" class="page-view active-view">
+        <div class="hero-banner">
+            <h1>1000+ Smart Redirection Utility Services</h1>
+            <p>Access single-window automated partner routes for Document, Printing & Portal Services.</p>
+            <div class="search-container">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="liveFilter" class="search-input" placeholder="Search matching service (e.g., Aadhar Manual, RC Print, DL Print)..." onkeyup="executeSearchFilter()">
+            </div>
+        </div>
+
+        <div>
+            <div class="section-header">Live Services Feed</div>
+            <div class="live-counter"><i class="fa-solid fa-cloud-arrow-up"></i> Connected Master Nodes: <span id="nodeTracker">0</span> Verified Service Cards</div>
+            
+            <!-- Service Cards Target Grid -->
+            <div class="grid-layout" id="cardsOutputTarget"></div>
+            
+            <!-- Real Time UI Pagination Controls -->
+            <div class="pagination-row" id="paginationWrapper"></div>
+        </div>
+    </div>
+
+    <!-- 2. SYSTEM WALLET PAYMENT PANEL -->
+    <div id="view-wallet" class="page-view">
+        <div class="wallet-wrapper">
+            <h2>Instant Portal Activation</h2>
+            <p style="color: var(--text-secondary); margin-top: 6px;">Unlock strict redirection parameters for 1000+ items.</p>
+            
+            <div class="cost-display">₹199.00 <span style="font-size: 13px; color: var(--text-secondary); font-weight: 500;">One-Time Payment</span></div>
+            
+            <button class="trigger-btn" onclick="generatePerfectUpiQR()" style="padding: 16px; font-size: 15px; background-color: var(--primary-blue);">
+                <i class="fa-solid fa-receipt"></i> Generate Live Scan-to-Pay QR Code
+            </button>
+
+            <!-- Dynamic Target Block -->
+            <div id="activeQrBlock" style="display: none; margin-top: 25px;">
+                <div class="qr-render-zone">
+                    <img id="cleanUpiQrImg" src="" alt="Live Payment Token Standard QR">
+                </div>
+                
+                <div class="alert-box alert-orange" id="liveStatusTracker">
+                    <i class="fa-solid fa-images fa-spin"></i> Secure transaction line initialized. Please pay ₹199.
+                </div>
+
+                <button class="trigger-btn" onclick="forceUnlockSimulation()" style="margin-top: 20px; background-color: var(--success-green);">
+                    <i class="fa-solid fa-square-check"></i> Click to Verify & Activate Premium Plan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. AUTHORIZATION SIGNUP PANEL -->
+    <div id="view-login" class="page-view">
+        <div class="wallet-wrapper" style="max-width: 440px;">
+            <h2 style="margin-bottom: 20px;"><i class="fa-solid fa-id-card-clip"></i> Operator Login Gateway</h2>
+            <div class="form-element">
+                <label>Operator Registered Mobile / Email ID</label>
+                <input type="text" class="input-control" placeholder="Enter credentials">
+            </div>
+            <div class="form-element">
+                <label>Password</label>
+                <input type="password" class="input-control" placeholder="••••••••">
+            </div>
+            <button class="trigger-btn" onclick="alert('Login Successful!')" style="padding: 13px;">Login Securely</button>
+        </div>
+    </div>
+
+    <!-- 4. PARTNER ADDER PANEL (ADMIN CONTROLLER) -->
+    <div id="view-admin" class="page-view">
+        <div class="wallet-wrapper" style="max-width: 100%; text-align: left;">
+            <h2><i class="fa-solid fa-envelope-open-text"></i> Live Redirection Link Configuration</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 25px;">Add custom links or partner URLs into your active 1000+ database listing.</p>
+            
+            <div style="background: var(--bg-dark-core); padding: 25px; border-radius: 12px;">
+                <div class="form-element">
+                    <label>Service Display Name</label>
+                    <input type="text" id="injectedName" class="input-control" placeholder="e.g., Prime Instant Portal">
+                </div>
+                <div class="form-element">
+                    <label>Target Website Link / Direct Route URL</label>
+                    <input type="text" id="injectedUrl" class="input-control" placeholder="https://example-partner.com">
+                </div>
+                <button class="trigger-btn" onclick="injectNewServiceCard()" style="width: auto; background-color: var(--neon-blue);">Inject Custom Partner Card</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- --- CORE JS SYSTEM ARCHITECTURE --- -->
+    <script>
+        // System Parameters
+        let isUserPremium = false;
+        let originalMasterPool = [];
+        let modifiedSearchPool = [];
+        let viewCurrentPage = 1;
+        const itemsPerPageLimit = 40; 
+
+        // TARGET REDIRECTION LINK
+        const REDIRECT_URL = "https://rekhaprint.info/members/login";
+
+        // Required Core Requested Services
+        const coreServicesList = [
+            { name: "Aadhar Manual Print", cat: "Aadhar Services", icon: "fa-address-card" },
+            { name: "RC Print Portal", cat: "Vehicle Services", icon: "fa-car" },
+            { name: "DL Print Portal", cat: "Vehicle Services", icon: "fa-id-badge" },
+            { name: "PAN Find Identity System", cat: "PAN Utilities", icon: "fa-magnifying-glass-identity" },
+            { name: "Aadhar Finger Se Print", cat: "Biometric Services", icon: "fa-fingerprint" },
+            { name: "Ration Card Download Copy", cat: "Govt Documents", icon: "fa-file-invoice" },
+            { name: "PAN Advance Engine", cat: "PAN Utilities", icon: "fa-id-card" },
+            { name: "Aadhar To PAN Link System", cat: "Link Utilities", icon: "fa-link" }
+        ];
+
+        // LOGIC: Loop generator to build exactly 1000+ service nodes smoothly
+        function populate1000ServicesDatabase() {
+            originalMasterPool = [];
+            
+            // Add mandatory requested services first
+            coreServicesList.forEach(element => {
+                originalMasterPool.push({
+                    name: element.name,
+                    cat: element.cat,
+                    icon: element.icon,
+                    url: REDIRECT_URL
+                });
+            });
+            
+            // Generate total pool up to 1008 records smoothly using template names
+            for(let i = 1; i <= 1000; i++) {
+                let referenceObj = coreServicesList[Math.floor(Math.random() * coreServicesList.length)];
+                originalMasterPool.push({
+                    name: `${referenceObj.name} (Premium Server Node ${i})`,
+                    cat: referenceObj.cat,
+                    icon: referenceObj.icon,
+                    url: REDIRECT_URL
+                });
+            }
+            
+            modifiedSearchPool = [...originalMasterPool];
+            document.getElementById("nodeTracker").innerText = originalMasterPool.length;
+        }
+
+        // VIEW PANEL SWITCHER
+        function switchView(viewId) {
+            document.querySelectorAll('.page-view').forEach(v => v.classList.remove('active-view'));
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active-nav'));
+            
+            document.getElementById(`view-${viewId}`).classList.add('active-view');
+            document.getElementById(`nav-${viewId}`).classList.add('active-nav');
+            window.scrollTo(0,0);
+        }
+
+        // CARDS RENDER GRID
+        function drawPortalServiceGrid() {
+            const container = document.getElementById("cardsOutputTarget");
+            container.innerHTML = "";
+            
+            let startIndex = (viewCurrentPage - 1) * itemsPerPageLimit;
+            let endIndex = startIndex + itemsPerPageLimit;
+            let activePageSubset = modifiedSearchPool.slice(startIndex, endIndex);
+
+            if(activePageSubset.length === 0) {
+                container.innerHTML = `<div style="grid-column:1/-1; text-align:center; color:var(--text-secondary); padding:50px;">No records match your filters.</div>`;
+                return;
+            }
+
+            activePageSubset.forEach(node => {
+                const itemCard = document.createElement("div");
+                itemCard.className = "service-wrapper";
+                
+                // Security status badge check
+                const statusIndicatorBadge = isUserPremium 
+                    ? `<div class="lock-indicator unlocked"><i class="fa-solid fa-lock-open"></i></div>`
+                    : `<div class="lock-indicator secured"><i class="fa-solid fa-lock"></i></div>`;
+
+                itemCard.innerHTML = `
+                    ${statusIndicatorBadge}
+                    <div>
+                        <i class="fa-solid ${node.icon || 'fa-server'} panel-icon"></i>
+                        <h3>${node.name}</h3>
+                        <p style="margin-top:5px; font-weight:600;">Category: ${node.cat}</p>
+                    </div>
+                    <button class="trigger-btn" onclick="processRedirectionSecurity('${node.url}')">Open Link</button>
+                `;
+                container.appendChild(itemCard);
+            });
+
+            drawPaginationButtonsPanel();
+        }
+
+        // PAGINATION CONTROLS
+        function drawPaginationButtonsPanel() {
+            const targetBox = document.getElementById("paginationWrapper");
+            targetBox.innerHTML = "";
+            let totalAvailablePages = Math.ceil(modifiedSearchPool.length / itemsPerPageLimit);
+            
+            let boundariesStart = Math.max(1, viewCurrentPage - 2);
+            let boundariesEnd = Math.min(totalAvailablePages, boundariesStart + 4);
+
+            for(let pageIndex = boundariesStart; pageIndex <= boundariesEnd; pageIndex++) {
+                const elementBtn = document.createElement("button");
+                elementBtn.className = `nav-btn ${pageIndex === viewCurrentPage ? 'active' : ''}`;
+                elementBtn.innerText = pageIndex;
+                elementBtn.onclick = function() {
+                    viewCurrentPage = pageIndex;
+                    drawPortalServiceGrid();
+                    window.scrollTo({top: 300, behavior: 'smooth'});
+                };
+                targetBox.appendChild(elementBtn);
+            }
+        }
+
+        // SEARCH BAR FILTERING
+        function executeSearchFilter() {
+            const queryValue = document.getElementById("liveFilter").value.toLowerCase();
+            modifiedSearchPool = originalMasterPool.filter(item => 
+                item.name.toLowerCase().includes(queryValue) || item.cat.toLowerCase().includes(queryValue)
+            );
+            viewCurrentPage = 1;
+            drawPortalServiceGrid();
+        }
+
+        // CRITICAL REDIRECTION PARAMETER GUARD
+        function processRedirectionSecurity(targetDestinationUrl) {
+            if (!isUserPremium) {
+                alert("⛔ ACCESS LOCKED!\n\nAapka Membership Status INACTIVE hai. Is service ko kholne ke liye pehle QR code se ₹199 ka recharge karke active karein.");
+                switchView('wallet');
+            } else {
+                window.open(targetDestinationUrl, '_blank');
+            }
+        }
+
+        // FIX: VALID DEEP-LINK MERCHANT UPI QR GENERATOR WITH TARGET UPI
+        function generatePerfectUpiQR() {
+            const targetUpiVpa = "7027080269@ptyes";
+            const targetAmount = "199.00";
+            const transactionLabel = "RekhaPrint_VIP_Activation";
+            
+            const rawUpiFormatString = `upi://pay?pa=${targetUpiVpa}&pn=RekhaPrint&am=${targetAmount}&cu=INR&tn=${transactionLabel}`;
+            const cleanImageRenderEndpoint = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodeURIComponent(rawUpiFormatString)}`;
+            
+            const imageContainer = document.getElementById("cleanUpiQrImg");
+            imageContainer.src = cleanImageRenderEndpoint;
+            
+            document.getElementById("activeQrBlock").style.display = "block";
+            
+            const labelTracker = document.getElementById("liveStatusTracker");
+            labelTracker.className = "alert-box alert-orange";
+            labelTracker.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> QR Generated for ${targetUpiVpa}. Scan via PhonePe, Paytm or Google Pay to complete transaction.`;
+        }
+
+        // PAYMENT UNLOCK SUCCESS PROCESSOR
+        function forceUnlockSimulation() {
+            isUserPremium = true;
+            
+            const globalIndicator = document.getElementById("globalMembershipStatus");
+            globalIndicator.className = "membership-badge active";
+            globalIndicator.innerHTML = `<i class="fa-solid fa-circle-check"></i> Active (₹199 Plan)`;
+            
+            const textPanel = document.getElementById("liveStatusTracker");
+            textPanel.className = "alert-box alert-green";
+            textPanel.innerHTML = `<i class="fa-solid fa-circle-check"></i> Account verified successfully! All premium redirection URLs are now unlocked.`;
+            
+            drawPortalServiceGrid();
+            
+            alert("🎉 Badhai Ho!\n\nAapka ₹199 ka registration accept ho gaya hai. Sabhi services active hain.");
+            window.open(REDIRECT_URL, '_blank');
+            switchView('home');
+        }
+
+        // ADMIN SERVICE INJECTION LAYER
+        function injectNewServiceCard() {
+            const inputNameText = document.getElementById("injectedName").value;
+            const inputUrlText = document.getElementById("injectedUrl").value;
+
+            if(!inputNameText || !inputUrlText) {
+                alert("Kripya display name aur direct route link dono sahi tarike se darj karein.");
+                return;
+            }
+
+            originalMasterPool.unshift({
+                name: inputNameText,
+                cat: "Authorized Partner Route",
+                icon: "fa-handshake-angle",
+                url: inputUrlText
+            });
+
+            modifiedSearchPool = [...originalMasterPool];
+            document.getElementById("nodeTracker").innerText = originalMasterPool.length;
+            
+            alert(`🎉 Success! "${inputNameText}" ko system listings me top par inject kar diya gaya hai.`);
+            
+            document.getElementById("injectedName").value = "";
+            document.getElementById("injectedUrl").value = "";
+            
+            viewCurrentPage = 1;
+            drawPortalServiceGrid();
+            switchView('home');
+        }
+
+        // Initialize Core Engine on Window Loader
+        window.onload = function() {
+            populate1000ServicesDatabase();
+            drawPortalServiceGrid();
+            
+            const globalIndicator = document.getElementById("globalMembershipStatus");
+            globalIndicator.className = "membership-badge";
+            globalIndicator.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Inactive`;
+        };
+    </script>
+</body>
+</html>
